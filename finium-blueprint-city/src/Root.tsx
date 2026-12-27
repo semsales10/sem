@@ -8,8 +8,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FiniumLivingBlueprintCity" component={FiniumLivingBlueprintCity} durationInFrames={1800} fps={30} width={3840} height={2160} defaultProps={{ variant: "wide" as const }} />
     <Composition id="FiniumLivingBlueprintCityHD" component={FiniumLivingBlueprintCity} durationInFrames={1800} fps={30} width={1920} height={1080} defaultProps={{ variant: "wide" as const }} />
     <Composition id="FiniumLivingBlueprintCityVertical" component={FiniumLivingBlueprintCity} durationInFrames={1800} fps={30} width={1080} height={1920} defaultProps={{ variant: "tall" as const }} />
-    <Composition id="FiniumLivingBlueprintCityStill" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: "wide" as const, at: 16 }} />
-    <Composition id="FiniumLivingBlueprintCityStill4K" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={3840} height={2160} defaultProps={{ variant: "wide" as const, at: 16 }} />
-    <Composition id="FiniumLivingBlueprintCityStillVertical" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ variant: "tall" as const, at: 16 }} />
+    <Composition id="FiniumLivingBlueprintCityStill" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={1920} height={1080} defaultProps={{ variant: "wide" as const, at: 9.2 }} />
+    <Composition id="FiniumLivingBlueprintCityStill4K" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={3840} height={2160} defaultProps={{ variant: "wide" as const, at: 9.2 }} />
+    <Composition id="FiniumLivingBlueprintCityStillVertical" component={FiniumLivingBlueprintCityStill} durationInFrames={1} fps={30} width={1080} height={1920} defaultProps={{ variant: "tall" as const, at: 9.2 }} />
   </Folder>
 );

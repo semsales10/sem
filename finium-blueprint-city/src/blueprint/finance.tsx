@@ -8,6 +8,7 @@ import React from "react";
 import { scr, toCam, type Cam } from "./camera";
 import { C, clamp01, since, smooth, type V3, qw } from "./core";
 import { eventTime, eventTimes, BUS } from "./cast";
+import { FinancialNetwork, ambientTx, nodeScreen, type NetEvents } from "./network";
 
 const f1 = (n: number) => (Math.round(n * 10) / 10).toString();
 const S = (cam: Cam, p: V3) => { const q = toCam(cam, p); return q[2] < 0.8 ? null : { s: scr(cam, q), k: cam.f / q[2] }; };
@@ -93,56 +94,83 @@ export const FinancialRoutingNode: React.FC<{ cam: Cam; at: V3; o: number; t: nu
 };
 
 // ----------------------------------------------------------------------------- the choreography
-const G = 0.03; // ground height for paths
 const CAFE_TERM: V3 = [14.27, 1.12, 5.45];
 const GROC_TERM: V3 = [12.62, 1.04, 12.05];
 const REST_TERM: V3 = [-8.95, 1.08, 4.0];
-const NODE_R: V3 = [8.6, G, 45.6];
-const NODE_L: V3 = [-8.6, G, 45.6];
-const HOME: V3 = [10.5, G, 29.25];
-const ALLOC: V3 = [9.2, G, 29.25];
+const HOME_DOOR: V3 = [10.2, 1.2, 29.25];
+
+/** Every street-level moment feeds the network; wires and deals run through it on their own beat. */
+const program = (): NetEvents => {
+  const tc = eventTime("coffee"), tg = eventTime("grocery"), tr = eventTime("restaurant");
+  const boards = eventTimes("board");
+  const ti = 21.6, ta = 26.4, rec = [41.0, 43.6, 46.2];
+  return {
+    tx: [
+      { a: "cafeT", b: "cafe>gR0>gR3>hub", t0: tc + 0.5, dur: 5.2 },
+      { a: "grocT", b: "grocery>gR1>gL1>gL3>hub", t0: tg + 0.5, dur: 5.2 },
+      ...boards.map((b) => ({ a: "busT", b: "hub", t0: b + 0.2, dur: 4.2, w: 1.1 })),
+      { a: "restT", b: "restaurant>gL0>gR0>gR3>hub", t0: tr + 0.5, dur: 5.4 },
+      // allocation: the payroll lands at home and splits into finer flows
+      { a: "home", b: "homeT", t0: ta + 0.3, dur: 1.4, w: 1.1, trail: 50 },
+      { a: "home", b: "grocT", t0: ta + 0.5, dur: 2.2, w: 1.0, trail: 60 },
+      { a: "home", b: "busT", t0: ta + 0.7, dur: 2.6, w: 1.0, trail: 60 },
+      { a: "home", b: "hub", t0: ta + 0.9, dur: 4.0, w: 1.0, trail: 70 },
+      ...rec.map((r) => ({ a: "homeT", b: "home>R4>gR2>gR3>hub", t0: r + 0.3, dur: 4.6, w: 1.2 })),
+      // background settlement traffic from the far blocks
+      { a: "R6", b: "hub", t0: 3.5, dur: 3.0, w: 1.0 },
+      { a: "L5", b: "hub", t0: 14.0, dur: 3.0, w: 1.0 },
+      { a: "R7", b: "hub", t0: 33.0, dur: 2.6, w: 1.0 },
+      { a: "L4", b: "hub", t0: 44.0, dur: 3.2, w: 1.0 },
+      { a: "gL0", b: "gR0>gR3>hub", t0: 57.0, dur: 3.6, w: 1.0 },
+      { a: "gR0", b: "gL0>gL3>hub", t0: 25.0, dur: 3.6, w: 1.0 },
+      { a: "gL1", b: "gR1>gR3>hub", t0: 39.5, dur: 3.4, w: 1.0 },
+      ...ambientTx(),
+    ],
+    wires: [
+      { a: "hub", b: "gL3>gL0>office", t0: 4.2, dur: 2.4, label: "WIRE · RECEIVED", ref: "REF 0418-7A", dx: 22, dy: -10 },
+      { a: "hub", b: "R6", t0: 11.0, dur: 1.6, label: "WIRE · SETTLED", ref: "REF 0418-7F", dx: 16, dy: -12 },
+      { a: "officeT", b: "home", t0: ti, dur: 1.6, label: "PAYROLL · WIRE", ref: "income → allocation", dx: 18, dy: -16 },
+      { a: "R6", b: "office", t0: 30.4, dur: 1.9, label: "WIRE · RECEIVED", ref: "REF 0419-02", dx: 22, dy: -10 },
+      { a: "hub", b: "L5", t0: 37.0, dur: 1.6, label: "WIRE · SETTLED", ref: "REF 0419-0C", dx: -16, dy: -12 },
+      { a: "office", b: "hub", t0: 49.6, dur: 2.2, label: "CLEARED", ref: "batch 14 · settled", dx: 18, dy: -14 },
+      { a: "hub", b: "gR3>gR0>gR2>R4", t0: 54.6, dur: 2.6, label: "WIRE · RECEIVED", ref: "REF 0419-1D", dx: 18, dy: -12 },
+    ],
+    deals: [
+      { a: "office", b: "R6", t0: 7.6, label: "DEAL · MATCHED", ref: "2 parties · confirmed" },
+      { a: "R4", b: "L5", t0: 17.2, label: "DEAL · MATCHED", ref: "terms locked" },
+      { a: "office", b: "R4", t0: 33.6, label: "DEAL · CLOSED", ref: "both sides signed" },
+      { a: "R5", b: "L7", t0: 45.0, label: "DEAL · MATCHED", ref: "2 parties · confirmed" },
+      { a: "grocery", b: "office", t0: 52.2, label: "INVOICE · MATCHED", ref: "net 30 · approved" },
+    ],
+  };
+};
+const PROGRAM = program();
 
 export const FinanceLayer: React.FC<{ cam: Cam; t: number }> = ({ cam, t }) => {
   const tc = eventTime("coffee"), tg = eventTime("grocery"), tr = eventTime("restaurant");
   const boards = eventTimes("board");
-  const nodeR = Math.max(env(t, tc + 1.5, tc + 6.5, 0.6, 1.5), env(t, tg + 1.5, tg + 6.5, 0.6, 1.5), env(t, 27.5, 33.5, 0.6, 1.5), env(t, 41.5, 50, 0.6, 2));
-  const nodeL = env(t, tr + 1.4, tr + 6.5, 0.6, 1.5);
   const ti = 21.6, ta = 26.4, rec = [41.0, 43.6, 46.2];
+  const home = nodeScreen(cam, "home");
+  const homeP: V3 = [10.65, 4.95, 29.25];
   return (
     <g>
-      {/* 0–10 s: coffee */}
+      <FinancialNetwork cam={cam} t={t} ev={PROGRAM} />
+      {/* street-level receipts where the money starts */}
       <TransactionPulse cam={cam} at={CAFE_TERM} t={t} t0={tc} r={0.32} />
       <FinancialAnnotation cam={cam} at={CAFE_TERM} t={t} t0={tc} text="+$4.50" dx={-58} dy={-34} />
-      <FinancialConnection cam={cam} t={t} t0={tc + 0.6} dur={4.2} life={6.4} pts={[CAFE_TERM, [13.6, G, 5.45], [11.6, G, 8.4], [10.5, G, 8.4], [8.6, G, 8.6], NODE_R]} />
-      <FinancialConnection cam={cam} t={t} t0={tc + 3.8} dur={3.2} life={5.4} w={0.7} pts={[NODE_R, [8.6, G, 58], [8.6, G, 110]]} />
-      {/* 10–20 s: grocery checkout, transit */}
       <TransactionPulse cam={cam} at={GROC_TERM} t={t} t0={tg} r={0.32} />
       <FinancialAnnotation cam={cam} at={GROC_TERM} t={t} t0={tg} text="$42.80" dx={-62} dy={-30} />
-      <FinancialConnection cam={cam} t={t} t0={tg + 0.6} dur={4.0} life={6.2} pts={[GROC_TERM, [12.0, G, 12.4], [10.5, G, 12.9], [8.6, G, 13.4], NODE_R]} />
-      <FinancialConnection cam={cam} t={t} t0={tg + 3.6} dur={3.2} life={5.4} w={0.7} pts={[NODE_R, [8.6, G, 58], [8.6, G, 110]]} />
       {boards.map((b, i) => <TransactionPulse key={i} cam={cam} at={[BUS.door[0] + 0.25, 1.3, BUS.door[1]]} t={t} t0={b} r={0.22} life={2.4} />)}
       <Tick cam={cam} at={[BUS.door[0] + 0.25, 1.95, BUS.door[1]]} t={t} t0={boards[0]} />
-      {/* 20–30 s: income from the office to home, then allocation into finer paths */}
-      <TransactionPulse cam={cam} at={[-10.5, 9.6, 33.0]} t={t} t0={ti} r={0.45} life={3.6} />
-      <FinancialConnection cam={cam} t={t} t0={ti + 0.2} dur={4.4} life={6.6} w={1.0} pts={[[-10.5, 9.6, 33.0], [-10.5, G, 33.0], [-7.0, G, 33.0], [7.0, G, 30.4], [ALLOC[0], G, ALLOC[2]]]} />
-      <FinancialAnnotation cam={cam} at={[-10.5, 9.6, 33.0]} t={t} t0={ti} text="income" dx={14} dy={-14} life={3.4} />
-      <TransactionPulse cam={cam} at={ALLOC} t={t} t0={ta} r={0.55} life={4.6} />
-      <FinancialRoutingNode cam={cam} at={ALLOC} o={env(t, ta - 0.4, ta + 6.4, 0.5, 1.5)} t={t} />
-      <FinancialConnection cam={cam} t={t} t0={ta + 0.3} dur={2.2} life={5.2} w={0.6} pts={[ALLOC, HOME, [10.5, 7.6, 29.25]]} />
-      <FinancialConnection cam={cam} t={t} t0={ta + 0.5} dur={3.4} life={5.2} w={0.6} pts={[ALLOC, [9.2, G, 13.6], [10.5, G, 12.9]]} />
-      <FinancialConnection cam={cam} t={t} t0={ta + 0.7} dur={3.0} life={5.2} w={0.6} pts={[ALLOC, [6.4, G, 27.4], [-6.4, G, 23.2], [-7.2, G, BUS.z - 2]]} />
-      <FinancialConnection cam={cam} t={t} t0={ta + 0.9} dur={2.8} life={5.2} w={0.6} pts={[ALLOC, NODE_R]} />
-      {/* 30–40 s: restaurant terrace */}
       <TransactionPulse cam={cam} at={REST_TERM} t={t} t0={tr} r={0.32} />
       <FinancialAnnotation cam={cam} at={REST_TERM} t={t} t0={tr} text="+$28.60" dx={18} dy={-34} />
-      <FinancialConnection cam={cam} t={t} t0={tr + 0.6} dur={4.0} life={6.0} pts={[REST_TERM, [-8.6, G, 4.0], [-8.6, G, 20], NODE_L]} />
-      <FinancialConnection cam={cam} t={t} t0={tr + 3.6} dur={3.0} life={5.2} w={0.7} pts={[NODE_L, [-8.6, G, 58], [-8.6, G, 110]]} />
-      {/* 40–50 s: recurring obligation from the residential entrance */}
-      {rec.map((r, i) => <TransactionPulse key={i} cam={cam} at={[10.2, 1.2, 29.25]} t={t} t0={r} r={0.42} life={2.6} />)}
-      {rec.map((r, i) => <FinancialConnection key={`c${i}`} cam={cam} t={t} t0={r + 0.3} dur={3.6} life={4.4 + (i === 2 ? 1.5 : 0)} w={0.7} pts={[[10.5, G, 29.25], [9.0, G, 29.6], [9.0, G, 45], [9.0, G, 104]]} />)}
-      <FinancialAnnotation cam={cam} at={[10.2, 1.2, 29.25]} t={t} t0={rec[0]} life={rec[2] - rec[0] + 2.8} text="↻ monthly" dx={18} dy={-28} />
-      <FinancialRoutingNode cam={cam} at={NODE_R} o={nodeR} t={t} />
-      <FinancialRoutingNode cam={cam} at={NODE_L} o={nodeL} t={t} />
+      <TransactionPulse cam={cam} at={[-10.4, 3.0, 34.5]} t={t} t0={ti} r={0.45} life={3.0} />
+      {/* allocation at home */}
+      {home ? <FinancialRoutingNode cam={cam} at={homeP} o={env(t, ta - 0.4, ta + 6.4, 0.5, 1.5)} t={t} /> : null}
+      <FinancialAnnotation cam={cam} at={homeP} t={t} t0={ta} life={4.4} text="allocate" dx={-84} dy={-22} />
+      {/* recurring obligation */}
+      {rec.map((r, i) => <TransactionPulse key={`r${i}`} cam={cam} at={HOME_DOOR} t={t} t0={r} r={0.42} life={2.6} />)}
+      <FinancialAnnotation cam={cam} at={HOME_DOOR} t={t} t0={rec[0]} life={rec[2] - rec[0] + 2.8} text="↻ monthly" dx={18} dy={-28} />
     </g>
   );
 };

@@ -12,7 +12,7 @@ A standalone animated background: an architectural cyanotype blueprint of a livi
 | `renders/FiniumLivingBlueprintCity_1080p_60s_loop.mp4` | 1920×1080 · 30 fps · 1800 frames · H.264 · no audio |
 | `renders/FiniumLivingBlueprintCity_1080p_60s_loop.webm` | 1920×1080 · VP9 · no audio |
 | `renders/FiniumLivingBlueprintCity_Vertical_1080x1920_60s_loop.mp4` | 1080×1920 vertical variant |
-| `renders/FiniumLivingBlueprintCity_still_4K.png` | 3840×2160 high-res still (t = 16 s) |
+| `renders/FiniumLivingBlueprintCity_still_4K.png` | 3840×2160 high-res still (t = 9.2 s, a deal clicking and a wire landing) |
 | 4K MP4 (3840×2160) | Too large for git; render it with `npm run render:4k`. The file was also delivered directly. |
 
 ## Run / export
@@ -51,7 +51,20 @@ npm run still            # 4K PNG; change the frame with --props='{"at":27.5}'
 | 40–50 | Recurring obligation: three calm pulses at the residential entrance ("↻ monthly"). A parent and child cross. |
 | 50–60 | The scene settles into ambient flow and returns seamlessly to the café beat. |
 
-All amounts are fictional and illustrative. The finance layer is lavender (#D6CCF5 / #B9A4E8) and is mostly invisible between events.
+All amounts are fictional and illustrative.
+
+### The financial network (always on)
+
+- **Nodes:** every building has a routing node on its fascia band, and there are rails along both curbs.
+- **Links:** nodes connect along the facades, across the avenue in arches, along the crosswalks, and through risers. All links converge on a **clearing hub** on the civic dome at the vanishing point.
+- **Flow:**
+  - Packets run along every link continuously.
+  - Each street payment travels hop by hop from the till, up its building, along the rails and into the hub.
+  - Background settlement traffic keeps 4–6 transactions in flight.
+- **Wires hitting** (warm accent `#F1DFC1`): a comet streaks along a multi-hop route and lands with corner brackets snapping in, two rings, a crosshair and a `WIRE · RECEIVED` / `SETTLED` tag. The hit then cascades to neighbouring nodes. Seven wires run per loop, including payroll from the office to the home.
+- **Deals clicking** (lavender): two buildings reach toward each other along an arch. Brackets click shut where they meet, followed by a ring and a tick, a `DEAL · MATCHED` tag, and two-way traffic on the new link. Five deals run per loop.
+
+Program and graph: `src/blueprint/network.tsx` (geometry and drawing) and `finance.tsx` (the timeline).
 
 ## Architecture (`src/blueprint/`)
 
@@ -65,7 +78,7 @@ All amounts are fictional and illustrative. The finance layer is lavender (#D6CC
 | `routes.ts`, `cast.ts` | `PedestrianRoute`: about 45 scripted characters, with entering and leaving through doors and seated diners. |
 | `traffic.ts`, `vehicles.tsx` | `VehicleRoute` and `BlueprintVehicle`: cars, taxi, SUV, van, bus and bikes, with wheel rotation, braking, signals, yielding to pedestrians, the bus stop and the van stop. |
 | `signals.ts`, `env.tsx` | Traffic and pedestrian signals, `TransitStop`, `EnvironmentalTree`, streetlights, terraces, parasols, steam and birds. |
-| `finance.tsx` | `FinancialTransaction`, `FinancialAnnotation`, `FinancialConnection`, `FinancialRoutingNode` and `TransactionPulse`. |
+| `finance.tsx`, `network.tsx` | `FinancialTransaction`, `FinancialAnnotation`, `FinancialConnection`, `FinancialRoutingNode` and `TransactionPulse`, plus the interconnected network (wires, deals, clearing hub). |
 | `BlueprintCity.tsx` | `BlueprintCity`, `BlueprintBackground`, `CyanotypeTexture` and `ArchitecturalOcclusion`, which composes all layers in painter's order. |
 
 ## Palette
