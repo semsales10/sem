@@ -134,6 +134,13 @@ const program = (): NetEvents => {
       { a: "hub", b: "L5", t0: 37.0, dur: 1.6, label: "WIRE · SETTLED", ref: "REF 0419-0C", dx: -16, dy: -12 },
       { a: "office", b: "hub", t0: 49.6, dur: 2.2, label: "CLEARED", ref: "batch 14 · settled", dx: 18, dy: -14 },
       { a: "hub", b: "gR3>gR0>gR2>R4", t0: 54.6, dur: 2.6, label: "WIRE · RECEIVED", ref: "REF 0419-1D", dx: 18, dy: -12 },
+      { a: "hub", b: "R7", t0: 1.0, dur: 1.5, label: "WIRE · SETTLED", ref: "REF 0418-6C", dx: 16, dy: -12 },
+      { a: "L4", b: "gL3>gL1>flats", t0: 8.4, dur: 2.0, label: "WIRE · RECEIVED", ref: "REF 0418-81", dx: -18, dy: -12 },
+      { a: "hub", b: "gR3>gR1>grocery", t0: 16.0, dur: 2.4, label: "SUPPLIER · PAID", ref: "REF 0418-90", dx: 18, dy: -12 },
+      { a: "R5", b: "service", t0: 26.8, dur: 1.6, label: "WIRE · SETTLED", ref: "REF 0419-05", dx: -16, dy: -12 },
+      { a: "hub", b: "gL3>gL0>restaurant", t0: 34.4, dur: 2.4, label: "WIRE · RECEIVED", ref: "REF 0419-0A", dx: 18, dy: -14 },
+      { a: "office", b: "R6", t0: 42.4, dur: 1.8, label: "WIRE · SENT", ref: "REF 0419-11", dx: 16, dy: -12 },
+      { a: "hub", b: "L7", t0: 46.8, dur: 1.4, label: "WIRE · SETTLED", ref: "REF 0419-14", dx: -16, dy: -12 },
     ],
     deals: [
       { a: "office", b: "R6", t0: 7.6, label: "DEAL · MATCHED", ref: "2 parties · confirmed" },
@@ -141,6 +148,11 @@ const program = (): NetEvents => {
       { a: "office", b: "R4", t0: 33.6, label: "DEAL · CLOSED", ref: "both sides signed" },
       { a: "R5", b: "L7", t0: 45.0, label: "DEAL · MATCHED", ref: "2 parties · confirmed" },
       { a: "grocery", b: "office", t0: 52.2, label: "INVOICE · MATCHED", ref: "net 30 · approved" },
+      { a: "home", b: "L4", t0: 2.6, label: "DEAL · MATCHED", ref: "lease · signed" },
+      { a: "cafe", b: "flats", t0: 12.6, label: "ORDER · MATCHED", ref: "standing order" },
+      { a: "R7", b: "L5", t0: 24.4, label: "DEAL · MATCHED", ref: "2 parties · confirmed" },
+      { a: "restaurant", b: "R4", t0: 39.0, label: "DEAL · CLOSED", ref: "catering · signed" },
+      { a: "R8", b: "service", t0: 57.2, label: "DEAL · MATCHED", ref: "terms locked" },
     ],
   };
 };

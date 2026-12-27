@@ -12,7 +12,7 @@ A standalone animated background: an architectural cyanotype blueprint of a livi
 | `renders/FiniumLivingBlueprintCity_1080p_60s_loop.mp4` | 1920×1080 · 30 fps · 1800 frames · H.264 · no audio |
 | `renders/FiniumLivingBlueprintCity_1080p_60s_loop.webm` | 1920×1080 · VP9 · no audio |
 | `renders/FiniumLivingBlueprintCity_Vertical_1080x1920_60s_loop.mp4` | 1080×1920 vertical variant |
-| `renders/FiniumLivingBlueprintCity_still_4K.png` | 3840×2160 high-res still (t = 9.2 s, a deal clicking and a wire landing) |
+| `renders/FiniumLivingBlueprintCity_still_4K.png` | 3840×2160 high-res still (t = 13.6 s, two deals clicking and two wires landing) |
 | 4K MP4 (3840×2160) | Too large for git; render it with `npm run render:4k`. The file was also delivered directly. |
 
 ## Run / export
@@ -60,9 +60,9 @@ All amounts are fictional and illustrative.
 - **Flow:**
   - Packets run along every link continuously.
   - Each street payment travels hop by hop from the till, up its building, along the rails and into the hub.
-  - Background settlement traffic keeps 4–6 transactions in flight.
-- **Wires hitting** (warm accent `#F1DFC1`): a comet streaks along a multi-hop route and lands with corner brackets snapping in, two rings, a crosshair and a `WIRE · RECEIVED` / `SETTLED` tag. The hit then cascades to neighbouring nodes. Seven wires run per loop, including payroll from the office to the home.
-- **Deals clicking** (lavender): two buildings reach toward each other along an arch. Brackets click shut where they meet, followed by a ring and a tick, a `DEAL · MATCHED` tag, and two-way traffic on the new link. Five deals run per loop.
+  - Background settlement traffic (110 routed transactions per loop) keeps 8–12 in flight. Small amount tags pop where payments land.
+- **Wires hitting** (warm accent `#F1DFC1`): a comet streaks along a multi-hop route and lands with corner brackets snapping in, two rings, a crosshair and a `WIRE · RECEIVED` / `SETTLED` tag. The hit then cascades to neighbouring nodes. Fourteen wires run per loop, including payroll from the office to the home.
+- **Deals clicking** (lavender): two buildings reach toward each other along an arch. Brackets click shut where they meet, followed by a ring and a tick, a `DEAL · MATCHED` tag, and two-way traffic on the new link. Ten deals run per loop.
 
 Program and graph: `src/blueprint/network.tsx` (geometry and drawing) and `finance.tsx` (the timeline).
 

@@ -50,6 +50,8 @@ const wl = (pts: V3[]) => { let s = 0; for (let i = 1; i < pts.length; i++) s +=
 const addEdge = (a: string, b: string, kind: EdgeKind, pts: V3[], both = false) => EDGES.push({ a, b, kind, pts, wlen: wl(pts), both });
 const arch = (A: V3, B: V3, lift: number, n = 16): V3[] => Array.from({ length: n + 1 }, (_, i) => { const u = i / n; return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u + lift * 4 * u * (1 - u), A[2] + (B[2] - A[2]) * u] as V3; });
 /** Conduit along the roofline: runs level, steps at the party wall, runs on. */
+/** Diagonal links across the avenue. */
+const DIAG: [string, string][] = [["cafe", "flats"], ["grocery", "restaurant"], ["grocery", "office"], ["home", "flats"], ["R4", "L4"], ["R5", "office"], ["R6", "L4"], ["R7", "L5"], ["R8", "service"], ["home", "L4"]];
 const conduit = (a: string, b: string) => { const A = N(a).p, B = N(b).p; const zj = (A[2] + B[2]) / 2; addEdge(a, b, "chain", [A, [A[0], A[1], zj], [B[0], B[1], zj], B]); };
 const chainR = ["cafe", "grocery", "home", "R4", "R5", "R6", "R7", "R8"];
 const chainL = ["restaurant", "flats", "office", "L4", "L5", "service", "L7"];
@@ -61,6 +63,7 @@ addEdge("relayL", "hub", "trunk", arch(N("relayL").p, N("hub").p, 2.5, 20));
 for (const [a, b] of [["cafe", "restaurant"], ["grocery", "flats"], ["home", "office"], ["R4", "office"], ["R5", "L4"], ["R6", "L5"], ["R7", "service"], ["R8", "L7"]]) {
   const A = N(a).p, B = N(b).p; addEdge(a, b, "cross", arch(A, B, 1.6), true);
 }
+for (const [a, b] of DIAG) { const A = N(a).p, B = N(b).p; addEdge(a, b, "cross", arch(A, B, 2.4 + Math.hypot(A[0] - B[0], A[2] - B[2]) * 0.05, 20), true); }
 /** Terminals run out to the facade and up it to the building's node, like a drawn cable riser. */
 for (const [t, b] of [["cafeT", "cafe"], ["grocT", "grocery"], ["restT", "restaurant"], ["homeT", "home"], ["officeT", "office"]]) {
   const T = N(t).p, B = N(b).p; const x = Math.sign(B[0]) * NX;
@@ -160,7 +163,7 @@ const dealOf = (cam: Cam, a: string, b: string): Poly => {
 
 // ----------------------------------------------------------------------------- the program (seconds in the 60 s loop)
 const env = (t: number, a: number, b: number, fi = 0.3, fo = 1) => { const u = since(t, a), L = b - a; return u < 0 || u > L ? 0 : Math.min(smooth(u / fi), smooth((L - u) / fo)); };
-type Tx = { a: string; b: string; t0: number; dur: number; w?: number; trail?: number };
+type Tx = { a: string; b: string; t0: number; dur: number; w?: number; trail?: number; tag?: string };
 type Wire = { a: string; b: string; t0: number; dur: number; label: string; ref: string; dx?: number; dy?: number };
 type Deal = { a: string; b: string; t0: number; label: string; ref: string; dy?: number };
 export type NetEvents = { tx: Tx[]; wires: Wire[]; deals: Deal[] };
@@ -301,7 +304,7 @@ const NodeGlyph: React.FC<{ n: NodeDef; p: { s: P2; k: number }; act: number; t:
   if (n.kind === "hub") {
     const R = 16, spin = t * ((2 * Math.PI * 3) / 60);
     const ticks = Array.from({ length: 8 }, (_, i) => { const a = spin + (i * Math.PI) / 4; return `M${f1(x + Math.cos(a) * R * 1.3)} ${f1(y + Math.sin(a) * R * 0.5 * 1.3)}L${f1(x + Math.cos(a) * R * 1.6)} ${f1(y + Math.sin(a) * R * 0.5 * 1.6)}`; }).join("");
-    const beat = mod(t, 3) / 3; // 20 beats per loop
+    const beat = mod(t, 1.5) / 1.5; // 40 beats per loop
     return (
       <g fill="none" stroke={C.fin}>
         <ellipse cx={x} cy={y} rx={R} ry={R * 0.5} strokeWidth={1.1} strokeOpacity={0.75 + 0.25 * act} />
@@ -348,8 +351,8 @@ const Links: React.FC<{ cam: Cam; t: number }> = ({ cam, t }) => {
         const p = g.edge[i];
         if (p.len < 3) return null;
         const base = e.kind === "term" ? 0.45 : 0.6, m = p.m;
-        const k = Math.max(1, Math.round(e.wlen / 7)), seg = p.len / k;
-        const cyc = Math.max(1, Math.round((60 * 5.5) / (e.wlen / k)));
+        const k = Math.max(1, Math.round(e.wlen / 4.5)), seg = p.len / k;
+        const cyc = Math.max(1, Math.round((60 * 8) / (e.wlen / k)));
         const dash = Math.max(2.5, Math.min(26, seg * 0.14));
         const flow = (dir: 1 | -1, ph: number) => { const u = mod((t * cyc) / 60 + ph, 1); return <path key={`${i}${dir}`} d={p.d} stroke={C.fin} strokeWidth={(e.kind === "term" ? 1.6 : 2.2) * m} strokeOpacity={0.95} strokeDasharray={`${f1(dash)} ${f1(seg - dash)}`} strokeDashoffset={f1(mod(dir > 0 ? -u * seg : u * seg, seg))} />; };
         return (
@@ -365,17 +368,35 @@ const Links: React.FC<{ cam: Cam; t: number }> = ({ cam, t }) => {
 };
 
 /** Background settlement traffic: deterministic routed transactions so several are always in flight. */
-export const ambientTx = (n = 44, seed = 909) => {
+export const ambientTx = (n = 110, seed = 909) => {
   const r = mulberry32(seed);
   const src = NODES.filter((x) => x.kind === "bld" || x.kind === "rail").map((x) => x.id);
-  const out: { a: string; b: string; t0: number; dur: number; w: number; trail: number }[] = [];
+  const bld = NODES.filter((x) => x.kind === "bld").map((x) => x.id);
+  const out: Tx[] = [];
   for (let i = 0; i < n; i++) {
     const a = src[Math.floor(r() * src.length)];
-    let b = src[Math.floor(r() * src.length)]; if (b === a) b = "hub";
-    const toHub = r() < 0.55;
-    out.push({ a: toHub ? a : b === "hub" ? "hub" : a, b: toHub ? "hub" : b, t0: (i / n) * 60 + r() * 0.8, dur: 2.6 + r() * 1.8, w: 0.95, trail: 70 });
+    const mode = r();
+    const t0 = (i / n) * 60 + r() * 0.5, dur = 2.0 + r() * 1.4;
+    const amt = (3 + Math.pow(r(), 2.2) * 180).toFixed(2);
+    if (mode < 0.4) out.push({ a, b: "hub", t0, dur, w: 0.95, trail: 70 });
+    else if (mode < 0.6) { const b = bld[Math.floor(r() * bld.length)]; out.push({ a: "hub", b: b === a ? "office" : b, t0, dur, w: 0.95, trail: 70, tag: r() < 0.5 ? `+$${amt}` : undefined }); }
+    else { let b = bld[Math.floor(r() * bld.length)]; if (b === a) b = a === "home" ? "office" : "home"; out.push({ a, b, t0, dur: dur * 0.8, w: 0.95, trail: 60, tag: r() < 0.6 ? `$${amt}` : undefined }); }
   }
   return out;
+};
+
+/** Small amount tag that pops where a transaction lands. */
+const Tag: React.FC<{ at: P2; t: number; th: number; text: string; up: number }> = ({ at, t, th, text, up }) => {
+  const u = since(t, th);
+  if (u < 0 || u > 1.8) return null;
+  const o = Math.min(smooth(u / 0.15), smooth((1.8 - u) / 0.6));
+  const y = at[1] - 10 - 10 * smooth(u / 1.8);
+  return (
+    <g opacity={o}>
+      <circle cx={at[0]} cy={at[1]} r={3 + 10 * smooth(Math.min(1, u / 0.5))} fill="none" stroke={C.fin} strokeWidth={0.9} strokeOpacity={1 - Math.min(1, u / 0.5)} />
+      <text x={at[0] + (up > 0 ? 6 : -6)} y={y} fill={C.fin} fontFamily={MONO} fontSize={10} letterSpacing={0.3} textAnchor={up > 0 ? "start" : "end"}>{text}</text>
+    </g>
+  );
 };
 
 export const FinancialNetwork: React.FC<{ cam: Cam; t: number; ev: NetEvents }> = ({ cam, t, ev }) => {
@@ -392,6 +413,7 @@ export const FinancialNetwork: React.FC<{ cam: Cam; t: number; ev: NetEvents }> 
       {ev.tx.map((x, i) => <Comet key={`t${i}`} g={routeOf(cam, x.a, x.b)} t={t} t0={x.t0} dur={x.dur} w={x.w ?? 1.3} trail={x.trail ?? 80} />)}
       {ev.wires.map((w, i) => <Comet key={`w${i}`} g={routeOf(cam, w.a, w.b)} t={t} t0={w.t0} dur={w.dur} w={2.4} trail={200} col={C.warm} />)}
       {ev.wires.flatMap((w, i) => cascade(dest(w.b)).map((c, j) => <Comet key={`c${i}-${j}`} g={routeOf(cam, c.from, c.to)} t={t} t0={hitTime(w) + (c.hop - 1) * 0.45} dur={0.45} w={1.2} trail={50} o={c.hop === 1 ? 1 : 0.7} col={C.warm} />))}
+      {ev.tx.map((x, i) => { if (!x.tag) return null; const id = dest(x.b), p = g.node.get(id); return p ? <Tag key={`g${i}`} at={p.s} t={t} th={x.t0 + x.dur} text={x.tag} up={N(id).side >= 0 ? 1 : -1} /> : null; })}
       {ev.deals.map((d, i) => <DealClick key={`d${i}`} g={dealOf(cam, d.a, d.b)} t={t} t0={d.t0} label={d.label} sub={d.ref} dy={d.dy ?? -18} />)}
       {NODES.map((n) => { const p = g.node.get(n.id); return p ? <NodeGlyph key={n.id} n={n} p={p} act={act.get(n.id) ?? 0} t={t} /> : null; })}
       {ev.wires.map((w, i) => { const p = g.node.get(dest(w.b)); return p ? <WireHit key={`h${i}`} at={p.s} k={p.k} t={t} th={hitTime(w)} label={w.label} sub={w.ref} dx={w.dx ?? 18} dy={w.dy ?? -14} /> : null; })}
