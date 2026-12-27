@@ -1,0 +1,23 @@
+/** Finium 3D palette: muted violet-slate architecture, warm light, brand lavender/teal/blue accents. */
+export const P = {
+  lavender: "#B8A7F5",
+  lavenderDeep: "#7A64E6",
+  blue: "#4268FF",
+  teal: "#59E0C8",
+  warm: "#FFC98F",
+  cool: "#A9D8FF",
+  cream: "#E9E4D8",
+  porcelain: "#F7F8FC",
+  road: "#1C1E2E",
+  lane: "#D9D4E6",
+  sidewalk: "#5A5C78",
+  curb: "#6A6D8C",
+  plaza: "#55597A",
+  ground: "#23253A",
+  trunk: "#4A3A44",
+  leaf: ["#5E8C7E", "#6F9C86", "#4F7C74", "#7FA88C"],
+  building: ["#3A3F62", "#454B72", "#4F5580", "#5B5F8A", "#6A6795", "#3F4466", "#585C7E", "#6E7192"],
+  podium: ["#2A2D45", "#34385A", "#E2D9D2", "#3E3550"],
+  buildingLight: ["#C9C3DA", "#D8D0E0", "#B9B4CC", "#E2D9D2"],
+  car: ["#E9E4F4", "#4268FF", "#2E3350", "#D98A6A", "#B8A7F5", "#F4F1EA", "#59E0C8", "#1E1F2B"],
+} as const;
