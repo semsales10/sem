@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finium Personal — hero backdrop demo</title>
+<style>
+  :root { --porcelain:#F8F7FB; --lav-soft:#E9E3F6; --lav:#9179CB; --lav-deep:#6F58AE; --charcoal:#292436; --slate:#817B8C; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--porcelain); color: var(--charcoal); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .hero > div[aria-hidden]:first-child { z-index: 0; }
+  /* paper texture: one static layer, rasterised once */
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .07; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .14 0 0 0 0 .21 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* porcelain veil that protects the headline; the city stays visible around it */
+  .hero__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse 46% 40% at 50% 36%, rgba(248,247,251,.92) 0%, rgba(248,247,251,.7) 45%, rgba(248,247,251,0) 100%),
+                linear-gradient(180deg, rgba(248,247,251,.75) 0%, rgba(248,247,251,0) 22%); }
+  .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 22px clamp(20px, 4vw, 56px); }
+  .nav__brand { font-weight: 700; font-size: 20px; color: var(--charcoal); text-decoration: none; letter-spacing: -.01em; }
+  .nav__links { display: flex; gap: 28px; } .nav__links a { color: var(--charcoal); text-decoration: none; font-size: 15px; opacity: .8; }
+  .nav__cta { background: var(--charcoal); color: #fff; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 600; }
+  .hero__copy { position: relative; z-index: 2; text-align: center; max-width: 760px; margin: clamp(48px, 10vh, 120px) auto 0; padding: 0 24px; }
+  .hero__kicker { color: var(--lav-deep); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin: 0 0 14px; }
+  h1 { font-size: clamp(36px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.025em; margin: 0; font-weight: 700; }
+  .hero__sub { font-size: clamp(16px, 1.5vw, 20px); color: #4A4458; margin: 18px auto 28px; max-width: 560px; line-height: 1.5; }
+  .waitlist { display: inline-flex; gap: 8px; background: #fff; padding: 6px; border-radius: 999px; box-shadow: 0 1px 2px rgba(41,36,54,.06), 0 8px 28px rgba(41,36,54,.08); }
+  .waitlist input { border: 0; outline: 0; padding: 0 16px; font: inherit; font-size: 15px; width: 240px; background: transparent; color: var(--charcoal); }
+  .waitlist button { border: 0; background: var(--lav); color: #fff; font: inherit; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; cursor: pointer; }
+  @media (max-width: 1023px) { .nav__links { display: none; } }
+  @media (max-width: 599px) {
+    .hero__copy { margin-top: 36px; } .nav__cta { display: none; }
+    .hero__veil { background: linear-gradient(180deg, rgba(248,247,251,.9) 0%, rgba(248,247,251,.8) 48%, rgba(248,247,251,0) 62%); }
+    .waitlist { display: flex; flex-direction: column; border-radius: 18px; } .waitlist input { width: 100%; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="./dist/demo.js"></script>
+</body>
+</html>

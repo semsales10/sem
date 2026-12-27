@@ -1,0 +1,22 @@
+{
+  "name": "finium-city-backdrop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finium Personal hero backdrop: a living 2D city with a quiet financial layer.",
+  "scripts": {
+    "build": "esbuild demo/main.tsx --bundle --minify --format=esm --target=es2019 --outfile=demo/dist/demo.js && esbuild src/index.ts --bundle --minify --format=esm --target=es2019 --external:react --outfile=dist/city-backdrop.js",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "react": "^19.3.1"
+  },
+  "dependencies": {
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}
