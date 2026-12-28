@@ -1,0 +1,36 @@
+{
+  "name": "finium-dfa-episode01",
+  "version": "1.0.0",
+  "description": "FINIUM ORIGINALS: The Department of Financial Administration, S01E01 (Remotion + React Three Fiber, original fictional satire)",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "audio": "python3 tools/audio/dfa_score.py && bash tools/audio/master.sh",
+    "render:vertical": "remotion render src/index.ts FiniumDFAEpisode01 out/FiniumDFA_S01E01_vertical.mp4 --gl=swangle --props='{\"quality\":\"final\"}'",
+    "render:horizontal": "remotion render src/index.ts FiniumDFAEpisode01Landscape out/FiniumDFA_S01E01_horizontal.mp4 --gl=swangle --props='{\"quality\":\"final\"}'",
+    "render:4k": "remotion render src/index.ts FiniumDFAEpisode01Landscape4K out/FiniumDFA_S01E01_4K.mp4 --gl=swangle",
+    "typecheck": "tsc --noEmit"
+  }
+}
