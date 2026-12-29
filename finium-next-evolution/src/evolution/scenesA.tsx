@@ -109,11 +109,18 @@ export const S03: React.FC = () => {
     <AbsoluteFill style={{ background: C.midnight }}>
       <Photo slot="02b_bank_exterior" fr={{ focus: [0.5, 0.55], zoom: vh(L, 1.25, 1.1) }} grade="historical" paper opacity={seg(0, 30)} />
       <Photo slot="05_early_atm" fr={lerpFrame({ focus: [0.5, 0.42], zoom: vh(L, 1.15, 1.25) }, { focus: [0.5, 0.45], zoom: vh(L, 1.2, 1.3) }, p(f, 28, 34))} grade="modern" opacity={seg(28, 62)} />
-      <Photo slot="07_payment_cards" fr={lerpFrame({ focus: [0.45, 0.5], zoom: vh(L, 1.05, 1.0) }, { focus: [0.48, 0.5], zoom: vh(L, 1.1, 1.05) }, p(f, 60, 34))} grade="modern" opacity={seg(60, 112)} />
-      <Night t={seg(90, 124)} />
+      <Photo slot="07_payment_cards" fr={lerpFrame({ focus: [0.45, 0.5], zoom: vh(L, 1.05, 1.0) }, { focus: [0.48, 0.5], zoom: vh(L, 1.1, 1.05) }, p(f, 60, 34))} grade="modern" opacity={seg(60, 126)} blur={p(f, 92, 20) * 10 * u} />
+      <Night t={seg(90, 124) * 0.72} />
       <Photo slot="09_contactless_payment" fr={tfr} grade="modern" opacity={p(f, 118, 8, ease.soft)} />
       {/* the rectangle */}
-      <div style={{ position: "absolute", left: L.W / 2 - w / 2, top: L.H / 2 - h / 2, width: w, height: h, borderRadius: r * u, border: `${1.6 * u}px solid ${C.porcelain}`, opacity: rectOp, boxShadow: "0 0 40px rgba(233,227,246,0.15)" }}>
+      <div style={{ position: "absolute", left: L.W / 2 - w / 2, top: L.H / 2 - h / 2, width: w, height: h, borderRadius: r * u, border: `${1.6 * u}px solid ${C.porcelain}`, opacity: rectOp, boxShadow: `0 0 ${60 * u * m2}px rgba(145,121,203,${0.45 * m2})`, background: `linear-gradient(165deg, rgba(145,121,203,${0.7 * m2}) 0%, rgba(41,36,54,${0.85 * m2}) 100%)`, overflow: "hidden" }}>
+        {m2 > 0.3 && (
+          <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 * u, opacity: (m2 - 0.3) / 0.7 }}>
+            <svg width={90 * u} height={90 * u} viewBox="0 0 48 48">{[0, 1, 2].map((k) => <path key={k} d={`M ${18 + k * 7} ${12 - k * 2} q ${8 + k * 3} 12 0 ${24 + k * 4}`} fill="none" stroke={C.porcelain} strokeWidth={3} strokeLinecap="round" opacity={clamp01((f - 104 - k * 3) / 6)} />)}</svg>
+            <div style={{ width: 0.62 * w, height: 0.62 * w / 1.586, borderRadius: 12 * u, background: "linear-gradient(135deg,#3A4D8F,#1E2747)", boxShadow: "0 10px 30px rgba(0,0,0,0.4)" }} />
+            <div style={{ fontFamily: font.display, fontWeight: 600, fontSize: 22 * u, color: C.porcelain, letterSpacing: "0.04em" }}>Hold near reader</div>
+          </div>
+        )}
         {m2 > 0.6 && <div style={{ position: "absolute", left: "50%", top: 14 * u, width: 60 * u, height: 8 * u, marginLeft: -30 * u, borderRadius: 4 * u, background: C.porcelain, opacity: (m2 - 0.6) * 2.5 }} />}
       </div>
       {/* the transaction emerges from the terminal and becomes an original confirmation */}
@@ -191,7 +198,7 @@ export const S04: React.FC = () => {
         ))}
       </Porcelain>
       {/* 2 — transactions + recurring */}
-      <Porcelain x={T.x} y={T.y} w={cardW} t={p(f, 80, 14)}>
+      <Porcelain x={T.x} y={T.y} w={cardW} t={p(f, 70, 14)}>
         <Label text="Transactions" size={16 * u} />
         {TXNS.map((x, i) => {
           const t = k(86 + i * 6);
@@ -204,7 +211,7 @@ export const S04: React.FC = () => {
         })}
       </Porcelain>
       {/* 3 — spending categories + investments */}
-      <Porcelain x={S.x} y={S.y} w={cardW} t={p(f, 96, 14)}>
+      <Porcelain x={S.x} y={S.y} w={cardW} t={p(f, 78, 14)}>
         <Label text="Spending · this month" size={16 * u} />
         {SPEND_CATS.map((c, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 14 * u, marginTop: 11 * u, fontFamily: font.ui, fontSize: 18 * u, color: C.charcoal }}>

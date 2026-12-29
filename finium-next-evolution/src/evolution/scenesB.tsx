@@ -16,7 +16,7 @@ const Check: React.FC<{ s: number; t: number; color?: string }> = ({ s, t, color
 // ================================================================== 06 — MONEY BECOMES PROGRAMMABLE (870–1049)
 export const S06: React.FC = () => {
   const f = useCurrentFrame(); const L = useLayout(); const u = L.u; const V = L.v;
-  const room = p(f, 0, 22, ease.soft);
+  const room = p(f, 4, 34, ease.soft);
   const pay = { x: L.W / 2, y: V ? 420 * u : 250 * u };
   const node = { x: L.W / 2, y: V ? 640 * u : 470 * u };
   const toNode = p(f, 44, 22, ease.inOut);
@@ -32,14 +32,15 @@ export const S06: React.FC = () => {
       <PorcelainRoom t={room} />
       {/* fragments of the household drift into order (the old floating information becomes connected objects) */}
       {[0, 1, 2, 3, 4].map((i) => {
-        const t = p(f, 4 + i * 2, 34, ease.inOut);
-        const sx = L.W * [0.25, 0.7, 0.78, 0.55, 0.3][i], sy = L.H * [0.3, 0.28, 0.6, 0.7, 0.6][i];
-        return <div key={i} style={{ position: "absolute", left: mix(sx, slots[i].x + cw / 2, t) - 60 * u, top: mix(sy, slots[i].y + ch / 2, t) - 14 * u, width: 120 * u, height: 28 * u, borderRadius: 14 * u, background: "rgba(248,247,251,0.9)", border: `1px solid ${C.lavenderSoft}`, opacity: (1 - p(f, 60, 10)) * p(f, 2, 8) }} />;
+        const t = p(f, 14 + i * 3, 52, ease.inOut);
+        const sx = L.W * [0.22, 0.72, 0.76, 0.5, 0.26][i], sy = L.H * [0.3, 0.26, 0.56, 0.68, 0.58][i];
+        const lab = ["Energy bill", "Groceries", "Emergency fund", "Savings plan", "Card balance"][i];
+        return <div key={i} style={{ position: "absolute", left: mix(sx, slots[i].x + cw / 2, t) - 110 * u, top: mix(sy, slots[i].y + ch / 2, t) - 22 * u, width: 220 * u, height: 44 * u, borderRadius: 22 * u, background: "rgba(248,247,251,0.95)", border: `1px solid ${C.lavenderSoft}`, boxShadow: "0 8px 24px rgba(41,36,54,0.12)", display: "flex", alignItems: "center", gap: 10 * u, paddingLeft: 16 * u, boxSizing: "border-box", fontFamily: font.ui, fontSize: 18 * u, color: C.charcoal, opacity: (1 - p(f, 78, 10)) * p(f, 0, 10) }}><span style={{ width: 10 * u, height: 10 * u, borderRadius: 3 * u, background: ALLOC[i].hue, transform: "rotate(45deg)" }} />{lab}</div>;
       })}
       {/* paycheck */}
-      <Porcelain x={mix(pay.x, node.x, toNode) - 210 * u} y={mix(pay.y, node.y, toNode) - 70 * u} w={420 * u} t={p(f, 16, 14) * (1 - p(f, 62, 6))} style={{ transform: `scale(${1 - 0.6 * toNode})` }}>
+      <Porcelain x={mix(pay.x, node.x, toNode) - 210 * u} y={mix(pay.y, node.y, toNode) - 70 * u} w={420 * u} t={p(f, 8, 14) * (1 - p(f, 62, 6))} style={{ transform: `scale(${1 - 0.6 * toNode})` }}>
         <Label text="Paycheck · illustrative" size={15 * u} />
-        <Amount cents={countTo(PAYCHECK, p(f, 18, 22))} size={54 * u} />
+        <Amount cents={countTo(PAYCHECK, p(f, 10, 24))} size={54 * u} />
       </Porcelain>
       {/* coordination point */}
       <div style={{ position: "absolute", left: node.x - 44 * u, top: node.y - 44 * u, width: 88 * u, height: 88 * u, borderRadius: 26 * u, background: C.charcoal, transform: `rotate(45deg) scale(${p(f, 56, 12)})`, boxShadow: `0 0 ${40 * u * life(f, 62, 110, 6, 30)}px rgba(145,121,203,0.9)` }} />
