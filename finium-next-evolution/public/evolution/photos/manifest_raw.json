@@ -1,0 +1,189 @@
+{
+ "01_historical_ledger": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2017809583",
+  "title": "FSA (Farm Security Administration) rehabilitation borrower working on farm account book. Jackson County, Wisconsin",
+  "date": "1939-01-01",
+  "creator": "Vachon, John, 1914-1975, photographer",
+  "rights": "No known restrictions. For information, see U.S. Farm Security Administration/Office of War Information Black & White Photographs https://www.loc.gov/rr/print/res/071_fsab.html",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/fsa/8c16000/8c16700/8c16735u.tif",
+  "width": 3600,
+  "height": 2743
+ },
+ "02_historical_bank": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2011660925",
+  "title": "Interior, Chehalis National Bank, Chehalis, Wash.",
+  "date": "1908-01-01",
+  "creator": "",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/cph/3a40000/3a41000/3a41600/3a41611u.tif",
+  "width": 1536,
+  "height": 1146
+ },
+ "02b_bank_exterior": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2016811489",
+  "title": "[State Savings Bank, Detroit, Mich.]",
+  "date": "1895-01-01",
+  "creator": "Detroit Publishing Co., publisher",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/det/4a20000/4a20000/4a20200/4a20260v.jpg",
+  "width": 1024,
+  "height": 823
+ },
+ "03_mechanical_calculator": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2002696041",
+  "title": "Mrs. Teruko Kiyomura, / photograph by Ansel Adams.",
+  "date": "1943-01-01",
+  "creator": "Adams, Ansel, 1902-1984, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/service/pnp/ppprs/00000/00079v.jpg",
+  "width": 1024,
+  "height": 822
+ },
+ "04_historical_stock_exchange": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2003673967",
+  "title": "Floor of the New York Stock Exchange / [TOH].",
+  "date": "1963-01-01",
+  "creator": "O'Halloran, Thomas J., photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/03100/03199u.tif",
+  "width": 3600,
+  "height": 2397
+ },
+ "04b_exchange_floor": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2018727885",
+  "title": "New York Stock Exchange. Trading floor III",
+  "date": "1955-01-01",
+  "creator": "Gottscho-Schleisner, Inc., photographer",
+  "rights": "No known restrictions on publication. For information, see: \"Gottscho-Schleisner Collection\"  https://hdl.loc.gov/loc.pnp/res.104.gott",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/gsc/5a30000/5a30000/5a30026u.tif",
+  "width": 426,
+  "height": 420
+ },
+ "14_urban_pedestrians": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2020635921",
+  "title": "[Women standing on busy sidewalk] / Photograph by Anthony Angel.",
+  "date": "1953-01-01",
+  "creator": "Rizzuto, Angelo, 1906-1967, photographer",
+  "rights": "No known restrictions on publication. For information see \"Anthony Angel Collection...\" https://www.loc.gov/rr/print/res/730_ange.html",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/ppmsca/69600/69688u.tif",
+  "width": 3041,
+  "height": 2448
+ },
+ "20_exploration": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2011631740",
+  "title": "Hiker's view of the Lehigh River from the Appalachian Trail, near Palmerton in northeast Pennsylvania",
+  "date": "1980-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:13500:13546/full/pct:25/0/default.jpg",
+  "width": 1742,
+  "height": 1363
+ },
+ "20b_hikers": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2011631495",
+  "title": "Three expert hikers pose on the Appalachian Trail near Damascus, Virginia",
+  "date": "1980-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:13300:13301/full/pct:50/0/default.jpg",
+  "width": 1717,
+  "height": 2172
+ },
+ "13_modern_city": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2010630815",
+  "title": "Skyline, Pittsburgh, Pennsylvania",
+  "date": "2007-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:04800:04834/full/pct:50/0/default.jpg",
+  "width": 2186,
+  "height": 1734
+ },
+ "13b_city_night": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2011630523",
+  "title": "Skyline, Houston, Texas",
+  "date": "1980-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:12300:12326/full/pct:50/0/default.jpg",
+  "width": 2158,
+  "height": 1708
+ },
+ "17_family_time": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2011635772",
+  "title": "Family on a stoop in Boston, Massachusetts",
+  "date": "1980-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:17500:17578/full/pct:50/0/default.jpg",
+  "width": 1692,
+  "height": 1284
+ },
+ "18_creative_ambition": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2015634031",
+  "title": "Celebrated western artist Bob Coronato in his studio and art gallery in tiny Hulett, Wyoming",
+  "date": "2015-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:34000:34015/full/pct:25/0/default.jpg",
+  "width": 2018,
+  "height": 1477
+ },
+ "15_vehicle_repair": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2018701163",
+  "title": "Mechanic Fortino Vallegas-Calalpa pauses during a repair job in the Willets Point neighborhood of New York City's borough, or county-like jurisdiction, of Queens",
+  "date": "2018-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/highsm/53000/53087a.tif",
+  "width": 3600,
+  "height": 2701
+ },
+ "14b_street_modern": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2018697957",
+  "title": "Pedestrian mall in the Washington, D.C. suburb of Bethesda, Maryland",
+  "date": "2015-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/highsm/49100/49188a.tif",
+  "width": 3600,
+  "height": 2362
+ },
+ "08b_residential": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2014630231",
+  "title": "The Ace of Clubs House in Texarkana, Texas, more formally known as the Draughon-Moore home. The house was built in 1885 in roughly the shape of the \"club\" figure on the ace of clubs card in a poker deck, with three octagonal wings and a rectangular wing. According to legend, the house was built with money won from a poker game. It is now a city-owned tour home and museum",
+  "date": "2014-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:26000:26031/full/pct:25/0/default.jpg",
+  "width": 1840,
+  "height": 1228
+ },
+ "10_grocery_checkout": {
+  "source": "Library of Congress, Prints & Photographs Division",
+  "url": "http://www.loc.gov/item/2018699118",
+  "title": "There's no exaggerated advertising hype at this grocery store in Ritzville, Washington",
+  "date": "2018-01-01",
+  "creator": "Highsmith, Carol M., 1946-, photographer",
+  "rights": "No known restrictions on publication.",
+  "image": "https://tile.loc.gov/storage-services/master/pnp/highsm/50900/50916a.tif",
+  "width": 3600,
+  "height": 1841
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "finium-next-evolution",
+  "version": "1.0.0",
+  "description": "Finium Personal: The Next Evolution of Finance, 60 s documentary brand manifesto (Remotion, LoC archival photography + illustrative 3D reconstructions)",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "audio": "python3 tools/audio/evolution_vo.py && python3 tools/audio/evolution_score.py",
+    "verify": "node --experimental-strip-types tools/verify_arithmetic.mts",
+    "manifest": "python3 tools/evolution_manifest.py",
+    "render": "bash tools/evolution_render.sh v h vc hc c30 c15",
+    "render:4k": "bash tools/evolution_render.sh uhd"
+  }
+}

@@ -1,0 +1,61 @@
+{
+ "voice": "bm_george",
+ "speed": 0.78,
+ "lines": {
+  "s01": {
+   "text": "For centuries, money has shaped the way we live.",
+   "dur": 4.245,
+   "words": 9
+  },
+  "s02": {
+   "text": "We built institutions to keep it, and networks to move it.",
+   "dur": 5.009,
+   "words": 11
+  },
+  "s03": {
+   "text": "Then, in a remarkably short time, it found its way into our pockets.",
+   "dur": 5.534,
+   "words": 13
+  },
+  "s04": {
+   "text": "Today, we can see much of our financial lives.",
+   "dur": 3.968,
+   "words": 9
+  },
+  "s05": {
+   "text": "And yet, seeing money is not the same as managing it.",
+   "dur": 4.48,
+   "words": 11
+  },
+  "s06": {
+   "text": "What if money could be organised around the things we actually want?",
+   "dur": 5.338,
+   "words": 12
+  },
+  "s07": {
+   "text": "Adapting as life changes, and keeping our priorities in view.",
+   "dur": 5.61,
+   "words": 10
+  },
+  "s08": {
+   "text": "Helping with the little responsibilities that can take up so much of life.",
+   "dur": 5.502,
+   "words": 13
+  },
+  "s09": {
+   "text": "Always within the boundaries we choose.",
+   "dur": 3.541,
+   "words": 6
+  },
+  "s10": {
+   "text": "Because money is not the destination.",
+   "dur": 3.648,
+   "words": 6
+  },
+  "s11": {
+   "text": "Finium. Let your money work for you.",
+   "dur": 2.793,
+   "words": 7
+  }
+ }
+}

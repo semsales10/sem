@@ -1,0 +1,28 @@
+/** Generated: photo slots, pixel sizes and provenance class. Sources + rights: public/evolution/photos/MANIFEST.md */
+export const PHOTOS = {
+  "01_historical_ledger": { file: "01_historical_ledger.jpg", w: 3600, h: 2743, kind: "archival" as const },
+  "02_historical_bank": { file: "02_historical_bank.jpg", w: 1536, h: 1146, kind: "archival" as const },
+  "02b_bank_exterior": { file: "02b_bank_exterior.jpg", w: 1024, h: 823, kind: "archival" as const },
+  "03_mechanical_calculator": { file: "03_mechanical_calculator.jpg", w: 1024, h: 822, kind: "archival" as const },
+  "04_historical_stock_exchange": { file: "04_historical_stock_exchange.jpg", w: 3600, h: 2397, kind: "archival" as const },
+  "04b_exchange_floor": { file: "04b_exchange_floor.jpg", w: 426, h: 420, kind: "archival" as const },
+  "05_early_atm": { file: "05_early_atm.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "07_payment_cards": { file: "07_payment_cards.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "08_mobile_banking": { file: "08_mobile_banking.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "08b_residential": { file: "08b_residential.jpg", w: 1840, h: 1228, kind: "archival" as const },
+  "09_contactless_payment": { file: "09_contactless_payment.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "10_grocery_checkout": { file: "10_grocery_checkout.jpg", w: 3600, h: 1841, kind: "archival" as const },
+  "11_household_finances": { file: "11_household_finances.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "12_financial_paperwork": { file: "12_financial_paperwork.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "13_modern_city": { file: "13_modern_city.jpg", w: 2186, h: 1734, kind: "archival" as const },
+  "13b_city_night": { file: "13b_city_night.jpg", w: 2159, h: 1709, kind: "archival" as const },
+  "14_urban_pedestrians": { file: "14_urban_pedestrians.jpg", w: 3041, h: 2448, kind: "archival" as const },
+  "14b_street_modern": { file: "14b_street_modern.jpg", w: 3600, h: 2362, kind: "archival" as const },
+  "15_vehicle_repair": { file: "15_vehicle_repair.jpg", w: 3600, h: 2701, kind: "archival" as const },
+  "16_online_shopping": { file: "16_online_shopping.jpg", w: 2200, h: 2200, kind: "reconstruction" as const },
+  "17_family_time": { file: "17_family_time.jpg", w: 1692, h: 1284, kind: "archival" as const },
+  "18_creative_ambition": { file: "18_creative_ambition.jpg", w: 2019, h: 1477, kind: "archival" as const },
+  "20_exploration": { file: "20_exploration.jpg", w: 1743, h: 1363, kind: "archival" as const },
+  "20b_hikers": { file: "20b_hikers.jpg", w: 1718, h: 2172, kind: "archival" as const },
+} as const;
+export type PhotoSlot = keyof typeof PHOTOS;
