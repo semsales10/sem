@@ -19,7 +19,7 @@ LINES = [
     ("s08", "Helping with the little responsibilities that can take up so much of life."),
     ("s09", "Always within the boundaries we choose."),
     ("s10", "Because money is not the destination."),
-    ("s11", "Finium. Let your money work for you."),
+    ("s11", "Finium. Making your money work for you."),
 ]
 SPEED_OVERRIDE = {"s08": 0.81, "s03": 0.8}
 

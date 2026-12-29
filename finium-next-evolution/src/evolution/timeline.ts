@@ -19,7 +19,7 @@ export const VO = [
   { id: "s08", at: 41.2, dur: 5.502, text: "Helping with the little responsibilities that can take up so much of life." },
   { id: "s09", at: 47.6, dur: 3.541, text: "Always within the boundaries we choose." },
   { id: "s10", at: 52.2, dur: 3.648, text: "Because money is not the destination." },
-  { id: "s11", at: 56.4, dur: 2.793, text: "Finium. Let your money work for you." },
+  { id: "s11", at: 56.4, dur: 3.088, text: "Finium. Making your money work for you." },
 ] as const;
 
 /** Caption chunks: long lines split at natural pauses; times are proportional to word position. */
@@ -32,7 +32,7 @@ export const captionChunks = () => {
     s06: ["What if money could be organised", "around the things we actually want?"],
     s07: ["Adapting as life changes,", "and keeping our priorities in view."],
     s08: ["Helping with the little responsibilities", "that can take up so much of life."],
-    s11: ["Finium.", "Let your money work for you."],
+    s11: ["Finium.", "Making your money work for you."],
   };
   for (const v of VO) {
     const parts = SPLIT[v.id] ?? [v.text];

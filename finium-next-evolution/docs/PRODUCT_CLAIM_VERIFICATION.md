@@ -32,7 +32,7 @@
 | 9 | S08 | "Options compared": three grocery prices | Concept | Fictional stores and prices; no real retailer named. The store in the photo (Ritzville's Pretty Good Grocery) is not linked to any price. | Low. The photo shows a real shop's sign, so a cautious legal team may want it cropped out. |
 | 10 | S09 | Spending limit $500; a $620 purchase stops with "Approval required"; Prepared → Approved → Executed, with Executed greyed out | Concept | Labelled a simulation; nothing is shown as executed | Low |
 | 11 | VO 09, S09 | "Always within the boundaries we choose." / "Your money. Your rules." | Product principle | It is a design commitment, not a security claim. No lock icons, shields, encryption, certification or regulator language anywhere. | Low. Only make this claim if the product will actually enforce user-set limits. |
-| 12 | S11 | "Let your money work for you. Not the other way around." / "Automated Financial Living." | Tagline | Disclosure on the same card | Low. In some jurisdictions "automated" may imply automated execution; the brief supplied this tagline. |
+| 12 | S11 | "Making your money work for you. Not the other way around." (VO: "Finium. Making your money work for you.") / "Automated Financial Living." | Tagline | Disclosure on the same card | Low. In some jurisdictions "automated" may imply automated execution; the brief supplied this tagline. |
 | 13 | S11 | finium.si | Domain | Taken from the brief | **Confirm the domain resolves before publishing** (it could not be checked from this environment). |
 
 ## Not claimed anywhere

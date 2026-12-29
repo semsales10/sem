@@ -297,7 +297,7 @@ export const S11: React.FC = () => {
       <div style={{ position: "absolute", left: 0, width: L.W, top: cy - 60 * u, display: "flex", justifyContent: "center", opacity: p(f, 10, 14), transform: `translateY(${(1 - p(f, 10, 24)) * 16 * u}px)` }}>
         <Wordmark size={(V ? 128 : 120) * u} color={C.charcoal} markBackground={C.lavender} markColor={C.porcelain} letterProgress={letters} markProgress={p(f, 10, 20)} />
       </div>
-      <Title text="Let your money work for you." at={30} size={vh(L, 58, 54) * u} y={cy + 160 * u} color={C.charcoal} shadowOn={false} />
+      <Title text="Making your money work for you." at={30} size={vh(L, 58, 54) * u} y={cy + 160 * u} color={C.charcoal} shadowOn={false} />
       <Title text="Not the other way around." at={44} size={vh(L, 58, 54) * u} y={cy + 160 * u + vh(L, 72, 66) * u} color={C.charcoal} shadowOn={false} italic />
       <div style={{ position: "absolute", left: 0, width: L.W, top: cy + vh(L, 380, 330) * u, textAlign: "center", opacity: p(f, 62, 14) }}>
         <Label text="Automated Financial Living." size={20 * u} color={C.lavender} />
