@@ -1,60 +1,59 @@
 {
- "voice": "bm_george",
- "speed": 0.78,
+ "voice": "ElevenLabs - Cedric M. (Engaging Documentary Narrator), Multilingual v2, stability 50 \u2014 supplied by client",
  "lines": {
   "s01": {
    "text": "For centuries, money has shaped the way we live.",
-   "dur": 4.245,
+   "dur": 2.778,
    "words": 9
   },
   "s02": {
    "text": "We built institutions to keep it, and networks to move it.",
-   "dur": 5.009,
+   "dur": 3.828,
    "words": 11
   },
   "s03": {
    "text": "Then, in a remarkably short time, it found its way into our pockets.",
-   "dur": 5.534,
+   "dur": 4.948,
    "words": 13
   },
   "s04": {
    "text": "Today, we can see much of our financial lives.",
-   "dur": 3.968,
+   "dur": 3.328,
    "words": 9
   },
   "s05": {
    "text": "And yet, seeing money is not the same as managing it.",
-   "dur": 4.48,
+   "dur": 3.586,
    "words": 11
   },
   "s06": {
    "text": "What if money could be organised around the things we actually want?",
-   "dur": 5.338,
+   "dur": 3.499,
    "words": 12
   },
   "s07": {
    "text": "Adapting as life changes, and keeping our priorities in view.",
-   "dur": 5.61,
+   "dur": 4.275,
    "words": 10
   },
   "s08": {
    "text": "Helping with the little responsibilities that can take up so much of life.",
-   "dur": 5.502,
+   "dur": 4.475,
    "words": 13
   },
   "s09": {
    "text": "Always within the boundaries we choose.",
-   "dur": 3.541,
+   "dur": 2.19,
    "words": 6
   },
   "s10": {
    "text": "Because money is not the destination.",
-   "dur": 3.648,
+   "dur": 2.224,
    "words": 6
   },
   "s11": {
    "text": "Finium. Making your money work for you.",
-   "dur": 3.088,
+   "dur": 3.619,
    "words": 7
   }
  }

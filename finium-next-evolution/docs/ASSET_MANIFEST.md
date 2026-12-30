@@ -35,7 +35,7 @@ No stock agencies were used and no watermarked images. Archival/contemporary pho
 
 | Asset | Origin | Rights |
 |---|---|---|
-| Narration `public/audio/evolution/vo/*.wav` | Synthetic voice (Kokoro TTS, Apache-2.0 model, preset 'bm_george'); not a recording or imitation of any real person | Generated for this project |
+| Narration `public/audio/evolution/vo/*.wav` | ElevenLabs voice "Cedric M. – Engaging Documentary Narrator" (Multilingual v2), generated and supplied by the client | Governed by the client's ElevenLabs plan terms (paid plan needed for commercial use) |
 | Score & stems `public/audio/evolution/stems/*` | Original, synthesised from code (`tools/audio/evolution_score.py`); no samples, no existing music | Original |
 | SFX & ambiences | Synthesised from code in the same script | Original |
 | Fonts Inter, Inter Tight, Instrument Serif | Google Fonts, local copies in `public/fonts` | SIL Open Font License 1.1 |

@@ -7,19 +7,19 @@ export const SCENES = {
 } as const;
 export type SceneId = keyof typeof SCENES;
 
-/** Narration cue start times (seconds), mirrored in tools/audio/evolution_score.py. Durations: public/audio/evolution/vo/lines.json */
+/** Narration cue start times (seconds), mirrored in tools/audio/evolution_score.py. Durations: public/audio/evolution/vo/lines.json (ElevenLabs narration) */
 export const VO = [
-  { id: "s01", at: 0.9, dur: 4.245, text: "For centuries, money has shaped the way we live." },
-  { id: "s02", at: 6.45, dur: 5.009, text: "We built institutions to keep it, and networks to move it." },
-  { id: "s03", at: 12.25, dur: 5.534, text: "Then, in a remarkably short time, it found its way into our pockets." },
-  { id: "s04", at: 18.55, dur: 3.968, text: "Today, we can see much of our financial lives." },
-  { id: "s05", at: 24.3, dur: 4.48, text: "And yet, seeing money is not the same as managing it." },
-  { id: "s06", at: 29.4, dur: 5.338, text: "What if money could be organised around the things we actually want?" },
-  { id: "s07", at: 35.25, dur: 5.61, text: "Adapting as life changes, and keeping our priorities in view." },
-  { id: "s08", at: 41.2, dur: 5.502, text: "Helping with the little responsibilities that can take up so much of life." },
-  { id: "s09", at: 47.6, dur: 3.541, text: "Always within the boundaries we choose." },
-  { id: "s10", at: 52.2, dur: 3.648, text: "Because money is not the destination." },
-  { id: "s11", at: 56.4, dur: 3.088, text: "Finium. Making your money work for you." },
+  { id: "s01", at: 0.9, dur: 2.778, text: "For centuries, money has shaped the way we live." },
+  { id: "s02", at: 6.45, dur: 3.828, text: "We built institutions to keep it, and networks to move it." },
+  { id: "s03", at: 12.25, dur: 4.948, text: "Then, in a remarkably short time, it found its way into our pockets." },
+  { id: "s04", at: 18.55, dur: 3.328, text: "Today, we can see much of our financial lives." },
+  { id: "s05", at: 24.3, dur: 3.586, text: "And yet, seeing money is not the same as managing it." },
+  { id: "s06", at: 29.4, dur: 3.499, text: "What if money could be organised around the things we actually want?" },
+  { id: "s07", at: 35.25, dur: 4.275, text: "Adapting as life changes, and keeping our priorities in view." },
+  { id: "s08", at: 41.2, dur: 4.475, text: "Helping with the little responsibilities that can take up so much of life." },
+  { id: "s09", at: 47.6, dur: 2.19, text: "Always within the boundaries we choose." },
+  { id: "s10", at: 52.2, dur: 2.224, text: "Because money is not the destination." },
+  { id: "s11", at: 56.4, dur: 3.619, text: "Finium. Making your money work for you." },
 ] as const;
 
 /** Caption chunks: long lines split at natural pauses; times are proportional to word position. */
