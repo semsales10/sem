@@ -4,16 +4,16 @@ A 30-second product concept film. It follows one fictional family of four throug
 
 > Illustrative household simulation. Finium is currently in development.
 
-## Deliverables
+## Deliverables (`renders/`)
 
 | File | Spec |
 |---|---|
 | `Finium_AMonth_Vertical_30s.mp4` | 1080×1920, 30 fps, 900 frames, H.264 + AAC 320k |
 | `Finium_AMonth_Horizontal_30s.mp4` | 1920×1080, laid out separately for landscape (not a crop) |
 | `Finium_AMonth_Vertical_15s.mp4` | 15 s edit: paychecks → grocery approval → repair → month-end + brand |
-| `stills/thumbnail.png` + `stills/promo_1…4.png` | Vertical and landscape |
-| `FINANCIAL_SIMULATION_VERIFICATION.md` | 18 automated checks, the full event ledger and the reconciliation |
-| `audio/` | `mix.wav`, `cut15.wav`, `stems/music.wav`, `stems/sfx.wav` |
+| `renders/stills/` thumbnail + promo_1…4 | Vertical and landscape |
+| `docs/FINANCIAL_SIMULATION_VERIFICATION.md` | 18 automated checks, the full event ledger and the reconciliation |
+| `public/audio/month/` | `mix.wav`, `cut15.wav`, `stems/music.flac`, `stems/sfx.flac` |
 
 Loudness: −14.0 LUFS integrated, about −2.0 dBTP, for both the 30 s and the 15 s.
 
