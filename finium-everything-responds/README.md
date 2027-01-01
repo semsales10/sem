@@ -14,11 +14,26 @@
 | 13–15 s | The final product shot, with the logo above. | "Let your money work for you." |
 
 ## How it is built
-- `src/respond/Film.tsx`: a CSS-3D phone built as an extruded 17-layer titanium body, a back panel, a bezel, the live screen, glass reflections that follow the rotation, and a floor shadow. It shares one `preserve-3d` scene with the typography, so words can pass behind and in front of the phone for real. The phone and camera move on Catmull-Rom keyframes, so speed changes smoothly and the motion never stops dead.
-- `src/respond/Screen.tsx`: the Finium interface, animated frame by frame. It is not a screenshot.
-- `src/respond/plan.ts`: every figure is in integer cents and checked on load. The $600 raise is split exactly across the four areas, and no area goes past its target.
-- `tools/audio/respond_score.py`: the sound design, synthesised from scratch with no samples. Stems are in `public/audio/respond/stems/`.
+- **Photoreal phone body:** `blender/phone.py` renders it in Blender Cycles, one RGBA frame per video frame (`public/respond/phone/phone_0000…0899.png`). The frames come to about 880 MB, so they are not committed; rebuild them with the commands below. It is an original, generic design: a titanium frame (metal with a directional grain), softened edges, glossy black front glass, a frosted back, a three-lens camera module and side buttons. The studio uses softbox strips seen only in the reflections, plus key and rim lights.
+- **Matched camera:** the Blender camera copies the film's CSS perspective exactly: 2600 px perspective, centre at 540×864, a 86.67 mm lens on a 36 mm sensor, and a shift of −96/1080. Both read the same motion curves (`src/respond/motion.ts` → `tools/respond_xform.mts` → `blender/phone_xform.json`). I checked the screen corners numerically, and the two agree to within 0.1 px.
+- **Live screen:** `src/respond/Screen.tsx` is drawn in the browser, so it stays crisp and animates on every frame. It sits on the rendered display glass, and the glass reflections from the Blender render are blended back over it, clipped to the projected screen outline.
+- **Typography:** the text is split into layers behind and in front of the phone, in the same 3D space.
+- **Numbers:** `src/respond/plan.ts` holds every figure in integer cents and checks them on load. The $600 raise is split exactly across the four areas.
+- **Sound:** `tools/audio/respond_score.py`, synthesised from scratch with no samples.
+
+Rebuild the phone frames (about 50 minutes on 4 CPU cores):
+
+```bash
+node --experimental-strip-types tools/respond_xform.mts blender/phone_xform.json
+```
+
+```bash
+SPP=8 python blender/phone.py
+```
+
+Run the second command with a Python that has the `bpy` module (Blender 5.3).
 
 ## Limits
-- The phone is rendered in the browser, not in a 3D package. It reads as a real object in motion, but it is not photoreal: there is no ray-traced metal or environment reflections. For photoreal, I'd render the phone in Blender and composite the live screen onto it.
-- The phone design is generic (no Apple branding or marks).
+- The screen content is a flat composite. The glass reflections over it come from the render, but the screen does not catch shadows from the studio.
+- The floor shadow is a soft 2D shadow, not a ray-traced contact shadow. Rendering one cost about 6× the render time.
+- The phone is a generic design with no real-brand marks.

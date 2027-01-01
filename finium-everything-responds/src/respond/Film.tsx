@@ -11,28 +11,8 @@ import { C, Screen, TRIGGER } from "./Screen";
  * physically behind and in front of it. All motion is keyframed with Catmull-Rom curves (continuous velocity, no stops).
  */
 
-// ------------------------------------------------------------------ smooth keyframes
-type Key = [number, number];
-const curve = (keys: Key[]) => (f: number) => {
-  if (f <= keys[0][0]) return keys[0][1];
-  const n = keys.length; if (f >= keys[n - 1][0]) return keys[n - 1][1];
-  let i = 0; while (f > keys[i + 1][0]) i++;
-  const [t0, p0] = keys[i], [t1, p1] = keys[i + 1];
-  const m = (j: number) => (j <= 0 || j >= n - 1 ? 0 : (keys[j + 1][1] - keys[j - 1][1]) / (keys[j + 1][0] - keys[j - 1][0]));
-  const h = t1 - t0, s = (f - t0) / h, s2 = s * s, s3 = s2 * s;
-  return (2 * s3 - 3 * s2 + 1) * p0 + (s3 - 2 * s2 + s) * h * m(i) + (-2 * s3 + 3 * s2) * p1 + (s3 - s2) * h * m(i + 1);
-};
-// phone
-const rotY = curve([[0, -62], [170, -16], [360, -9], [470, 4], [600, 11], [700, 2], [790, -7], [900, -5]]);
-const rotX = curve([[0, 10], [170, 4], [360, 2], [600, 4], [790, 1], [900, 2]]);
-const rotZ = curve([[0, 6], [170, -1.5], [360, 0], [600, -2], [790, 1], [900, 0]]);
-const posX = curve([[0, 520], [170, 40], [360, 0], [600, -20], [700, 0], [900, 0]]);
-const posY = curve([[0, 120], [170, 10], [360, 0], [600, 0], [790, 30], [900, 70]]);
-const posZ = curve([[0, -260], [170, 0], [600, 0], [700, 160], [790, 120], [900, 0]]);
-// camera
-const camS = curve([[0, 0.9], [170, 0.98], [360, 1.0], [470, 1.1], [600, 1.2], [700, 1.08], [790, 1.0], [900, 0.97]]);
-const camY = curve([[0, 0], [360, 0], [470, 30], [600, 60], [700, -20], [790, 0], [900, 0]]);
-
+import { xform, PHONE_SCALE, projectScreen } from "./motion";
+import { Img } from "remotion";
 // ------------------------------------------------------------------ the phone
 const W = 424, H = 880, R = 66, T = 34, SW = 396, SH = 852, SR = 50; // body, thickness, screen
 const LAYERS = 17;
@@ -67,6 +47,19 @@ const Phone: React.FC<{ f: number; ry: number }> = ({ f, ry }) => {
   );
 };
 
+/** Only the live screen, placed exactly where the rendered phone's display glass is. */
+const ScreenFace: React.FC<{ f: number }> = ({ f }) => (
+  <div style={{ position: "absolute", left: -SW / 2, top: -SH / 2, width: SW, height: SH, borderRadius: SR, overflow: "hidden", transform: `translateZ(${T / 2 + 0.7}px)` }}>
+    <div style={{ width: 400, height: 866, transform: `scale(${SW / 400})`, transformOrigin: "0 0" }}><Screen f={f} /></div>
+    <div style={{ position: "absolute", top: 12, left: SW / 2 - 56, width: 112, height: 32, borderRadius: 16, background: "#000" }} />
+  </div>
+);
+const Scene3D: React.FC<{ cy: number; cs: number; children: React.ReactNode }> = ({ cy, cs, children }) => (
+  <div style={{ position: "absolute", inset: 0, perspective: 2600, perspectiveOrigin: "50% 45%" }}>
+    <div style={{ position: "absolute", left: 540, top: 900, transformStyle: "preserve-3d", transform: `translateY(${cy}px) scale(${cs})` }}>{children}</div>
+  </div>
+);
+
 // ------------------------------------------------------------------ kinetic type
 const Word: React.FC<{ text: string; size: number; color?: string; weight?: number; style?: React.CSSProperties; tracking?: string }> = ({ text, size, color = "#0E1220", weight = 600, style, tracking = "-0.055em" }) => (
   <div style={{ position: "absolute", whiteSpace: "nowrap", fontFamily: font.display, fontWeight: weight, fontSize: size, letterSpacing: tracking, lineHeight: 1, color, ...style }}>{text}</div>
@@ -77,15 +70,12 @@ const Letters: React.FC<{ text: string; f: number; at: number; stagger?: number 
 );
 
 // ------------------------------------------------------------------ film
-export const RespondFilm: React.FC<{ audio?: boolean }> = ({ audio = true }) => {
+export const RespondFilm: React.FC<{ audio?: boolean; photoreal?: boolean }> = ({ audio = true, photoreal = true }) => {
   const f = useCurrentFrame();
-  const float = Math.sin(f / 95) * 7, floatR = Math.sin(f / 130) * 0.8;
-  const ry = rotY(f), rx = rotX(f) + floatR * 0.5, rz = rotZ(f), x = posX(f), y = posY(f) + float, z = posZ(f);
-  const cs = camS(f), cy = camY(f);
-  const S = 1.13; // phone scale in scene
+  const X = xform(f); const { ry, rx, rz, x, y, z, cs, cy } = X; const S = PHONE_SCALE;
 
   // typography timings (60 fps)
-  const lc = p(f, 18, 60) * (1 - p(f, 196, 30, ease.in));          // "Life changes." behind
+  const lc = p(f, 18, 60) * (1 - p(f, 148, 28, ease.in));          // "Life changes." behind
   const lcX = mix(260, -330, p(f, 0, 240, (t) => t));
   const words = ["Your", "income", "increases."];
   const er = p(f, 372, 40) * (1 - p(f, 590, 30, ease.in));         // "Everything responds."
@@ -96,8 +86,7 @@ export const RespondFilm: React.FC<{ audio?: boolean }> = ({ audio = true }) => 
     <AbsoluteFill style={{ overflow: "hidden", background: "radial-gradient(ellipse 90% 60% at 50% 38%, #FFFFFF 0%, #F3F4F8 55%, #E4E7EE 100%)" }}>
       {/* studio floor light */}
       <AbsoluteFill style={{ background: "radial-gradient(ellipse 70% 18% at 50% 88%, rgba(255,255,255,0.9), rgba(255,255,255,0) 70%)" }} />
-      <div style={{ position: "absolute", inset: 0, perspective: 2600, perspectiveOrigin: "50% 45%" }}>
-        <div style={{ position: "absolute", left: 540, top: 900, transformStyle: "preserve-3d", transform: `translateY(${cy}px) scale(${cs})` }}>
+      <Scene3D cy={cy} cs={cs}>
           {/* contact shadow on the floor */}
           <div style={{ position: "absolute", left: -260 - x * 0.1, top: 600, width: 520, height: 70, borderRadius: "50%", background: "radial-gradient(ellipse, rgba(14,18,32,0.28), rgba(14,18,32,0) 70%)", filter: "blur(10px)", transform: `translateX(${x * 0.9}px) translateZ(-300px) scale(${1.35 - z / 900})`, opacity: 0.8 - z / 900 }} />
 
@@ -109,11 +98,29 @@ export const RespondFilm: React.FC<{ audio?: boolean }> = ({ audio = true }) => 
             <div style={{ position: "absolute", left: -700, width: 1400, top: -70, textAlign: "center", fontFamily: font.display, fontWeight: 600, fontSize: 150, letterSpacing: "-0.055em", lineHeight: 1, color: "#0E1220", whiteSpace: "nowrap" }}>Your financial life.</div>
           </div>
 
+      </Scene3D>
+      {photoreal ? (
+        <>
+          {/* photoreal phone body, rendered in Blender with the same camera and motion (blender/phone.py) */}
+          <Img src={staticFile(`respond/phone/phone_${String(f).padStart(4, "0")}.png`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920 }} />
+          <Scene3D cy={cy} cs={cs}>
+            <div style={{ position: "absolute", transformStyle: "preserve-3d", transform: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${S})` }}>
+              <ScreenFace f={f} />
+            </div>
+          </Scene3D>
+          {/* the rendered display glass: its reflections sit over the live screen */}
+          <Img src={staticFile(`respond/phone/phone_${String(f).padStart(4, "0")}.png`)} style={{ position: "absolute", inset: 0, width: 1080, height: 1920, mixBlendMode: "screen", opacity: 0.55, clipPath: `polygon(${projectScreen(f).map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(",")})` }} />
+        </>
+      ) : (
+        <Scene3D cy={cy} cs={cs}>
           {/* THE PHONE */}
           <div style={{ position: "absolute", transformStyle: "preserve-3d", transform: `translate3d(${x}px, ${y}px, ${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${S})` }}>
             <Phone f={f} ry={ry} />
           </div>
 
+        </Scene3D>
+      )}
+      <Scene3D cy={cy} cs={cs}>
           {/* IN FRONT of the phone */}
           {words.map((w, i) => {
             const st = 176 + i * 22; const tr = p(f, st + 34, 80, ease.inOut);
@@ -135,8 +142,7 @@ export const RespondFilm: React.FC<{ audio?: boolean }> = ({ audio = true }) => 
           <div style={{ position: "absolute", transform: `translateZ(360px) translateX(${mix(-110, 70, p(f, 620, 180, (t) => t))}px) translateY(430px)`, opacity: wo }}>
             <div style={{ position: "absolute", left: -600, width: 1200, top: -56, textAlign: "center", fontFamily: font.display, fontWeight: 600, fontSize: 112, letterSpacing: "-0.055em", lineHeight: 1, color: C.blue, whiteSpace: "nowrap" }}>Working as one.</div>
           </div>
-        </div>
-      </div>
+      </Scene3D>
 
       {/* end card: logo above, tagline below the settled phone */}
       <div style={{ position: "absolute", top: 150, width: "100%", display: "flex", justifyContent: "center", opacity: end, transform: `translateY(${(1 - end) * -20}px)` }}>
